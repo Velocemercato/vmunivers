@@ -33,3 +33,11 @@ html:has(.pro-page .vmbar){scroll-padding-top:185px}
 @media(prefers-reduced-motion:reduce){html:has(.pro-page){scroll-behavior:auto}}
 
 .pro-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}.pro-consent{display:flex!important;grid-template-columns:none!important;gap:10px!important;align-items:flex-start;font-weight:600!important;line-height:1.5}.pro-consent input{min-height:auto!important;width:20px!important;height:20px;flex:none;margin-top:2px;accent-color:#d4af37}.pro-sent{margin:0;padding:14px 16px;border-radius:10px;font-size:.9rem;font-weight:700;line-height:1.5}.pro-sent.ok{background:#0f2a18;border:1px solid #3fbf6f;color:#c8f5d8}.pro-sent.err{background:#2a0f12;border:1px solid #e0485e;color:#ffd0d6}.pro-form button[disabled]{opacity:.65;cursor:wait}
+
+body.pro-page { background:#091124 !important; color:#f6f8ff }
+.pro-page .pro-header { background:#091124; border-bottom:1px solid #364969; box-shadow:none }
+.pro-page :is(.pro-card,.pro-work,.pro-form) { background:#111e36; border:1px solid #364969; box-shadow:none; min-width:0 }
+.pro-page :is(.pro-card,.pro-work,.pro-contact) p { font:400 1rem/1.6 system-ui; color:#dee7f5 }
+.pro-page :is(.pro-card,.pro-work) h3 { font:800 1.24rem/1.25 system-ui; text-transform:none; letter-spacing:-.02em }
+.pro-page :is(input,textarea,select) { font-size:1rem }
+.pro-page :is(a,button,summary,input,textarea,select):focus-visible { outline:3px solid #62c7ff; outline-offset:3px }
