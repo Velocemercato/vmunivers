@@ -8,7 +8,19 @@
   const chips = [...document.querySelectorAll('#themeFilters [data-theme-filter]')];
   const reset = document.getElementById('resetFilters');
   const toggle = document.getElementById('toggleGroups');
-  const normalize = text => String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const normalize = text => String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  // Comprendre les demandes formulées en phrases, sans perdre les mots métier.
+  const COMMON = new Set('je j tu vous nous on veux veut voudrais aimerais souhaite souhaiterais cherche rechercher recherche besoin comment ou que quel quelle quels quelles est ce c de du des d le la les l un une mon ma mes ton ta tes votre vos pour avec en et sur au aux a me m moi mes faire trouver avoir obtenir'.split(' '));
+  function queryWords(value) {
+    const original = normalize(value).split(/\s+/).filter(Boolean);
+    const useful = original.filter(word => !COMMON.has(word));
+    return useful.length ? useful : original;
+  }
+  function matchesWord(word, text) {
+    if (text.includes(word)) return true;
+    // Variantes singulier/pluriel : « outils », « annonces », « sites ».
+    return word.length > 3 && word.endsWith('s') && text.includes(word.slice(0, -1));
+  }
   const knownThemes = new Set(groups.map(group => group.dataset.theme));
   // Anciens thèmes et anciennes ancres (liens déjà partagés) : ils mènent au nouveau groupe.
   const THEME_ALIASES = {auto: 'local', achats: 'local'};
@@ -36,12 +48,12 @@
     toggle.hidden = visible.length < 2;
   }
   function filter(updateURL = false) {
-    const words = normalize(search.value).split(/\s+/).filter(Boolean);
+    const words = queryWords(search.value);
     const active = !!(words.length || theme);
     items.forEach(item => {
       const text = normalize(`${item.dataset.k || ''} ${item.textContent}`);
       const sameTheme = !theme || themeOfItem(item) === theme;
-      item.hidden = !sameTheme || !words.every(word => text.includes(word));
+      item.hidden = !sameTheme || !words.every(word => matchesWord(word, text));
     });
     groups.forEach(group => {
       const visible = group.querySelectorAll('.ap:not([hidden])').length;
@@ -71,7 +83,7 @@
     document.getElementById('projets').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   }
   search.addEventListener('input', () => filter(true));
-  search.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); search.blur(); showResults(); } });
+  search.addEventListener('keydown', event => { if (event.key === 'Escape' && search.value) { event.preventDefault(); search.value = ''; filter(true); } else if (event.key === 'Enter') { event.preventDefault(); search.blur(); showResults(); } });
   reset.addEventListener('click', () => { search.value = ''; theme = ''; filter(true); search.focus(); });
   groups.forEach(group => group.addEventListener('toggle', () => {
     if (!search.value.trim() && !theme) initialOpen.set(group, group.open);
