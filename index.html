@@ -297,6 +297,16 @@ body.portal-simple{background:#e8e5dd!important;color:#151c27;--muted:#495462}
 .vm-social-front-links .vm-net-icon{font-size:1.04em;font-weight:900;flex:none}
 @media(min-width:700px){.vm-social-front{display:flex;align-items:center;gap:16px}.vm-social-front-title{margin:0;flex:0 0 auto}.vm-social-front-links{flex:1}}
 </style>
+<style id="vm-directory-tools">
+html body .vm-fav-filter{min-height:44px;white-space:normal;flex:none}
+html body .vm-fav-filter[aria-pressed="true"]{background:#e8c46b!important;color:#182538!important;border-color:#e8c46b!important}
+html body .apx .apx-fav{flex:0 0 44px;min-width:44px;padding:4px;font-size:1.35rem}
+html body .apx .apx-fav[aria-pressed="true"]{color:#ffdc68!important;border-color:#ffdc68!important}
+html body .directory-tools input[type="search"]{font-size:16px!important;}
+html body .ap .ab :is(b,small){overflow-wrap:anywhere;white-space:normal;line-height:1.4;text-shadow:none!important;}
+html body .grp>summary{min-height:48px;line-height:1.3;text-shadow:none!important;}
+@media(max-width:520px){html body .directory-tools .tools{flex-wrap:wrap;gap:8px}html body .apx{flex-wrap:wrap;gap:5px}}
+</style>
 </head>
 <body class="portal-simple">
 <a class="skip" href="#projets">Aller aux projets</a>
@@ -316,7 +326,7 @@ body.portal-simple{background:#e8e5dd!important;color:#151c27;--muted:#495462}
 <label class="srch"><span aria-hidden="true">⌕</span><span class="sr-only">Rechercher un projet VM</span><input id="q" type="search" enterkeyhint="search" placeholder="Foot, emploi, CV, météo, site…" autocomplete="off"></label>
 <nav class="vu-search-jumps" aria-label="Recherches rapides"><span>Rechercher :</span><a href="/?q=VM%20CV#projets">Créer un CV</a><a href="/?q=emploi#projets">Trouver un emploi</a><a href="/?q=comparateur#projets">Comparer les prix</a></nav>
 <div class="theme-filters" id="themeFilters" role="group" aria-label="Filtrer par thème"><button type="button" class="theme-chip on" data-theme-filter="" aria-pressed="true">Tout <span data-chip-count>31</span></button><button type="button" class="theme-chip" data-theme-filter="pro" aria-pressed="false">💼 Pros · VM Studio <span data-chip-count>4</span></button><button type="button" class="theme-chip" data-theme-filter="quotidien" aria-pressed="false">🧰 Outils gratuits <span data-chip-count>6</span></button><button type="button" class="theme-chip" data-theme-filter="local" aria-pressed="false">📍 Près de chez moi <span data-chip-count>8</span></button><button type="button" class="theme-chip" data-theme-filter="medias" aria-pressed="false">📰 Actu & foot <span data-chip-count>7</span></button><button type="button" class="theme-chip" data-theme-filter="communaute" aria-pressed="false">🎮 Jouer <span data-chip-count>3</span></button><button type="button" class="theme-chip" data-theme-filter="bientot" aria-pressed="false">🔜 Bientôt <span data-chip-count>3</span></button></div>
-<div class="tools"><span class="project-count" id="projectCount" role="status" aria-live="polite"></span><button class="reset-filters" id="resetFilters" type="button" hidden>Tout réinitialiser</button><button id="toggleGroups" class="toggle-groups" type="button" aria-expanded="false">Tout déplier</button><div class="views"><button id="vBig" type="button" aria-label="Afficher la liste" aria-pressed="true">☰</button><button id="vGrid" type="button" aria-label="Afficher la mosaïque" aria-pressed="false">▦</button></div></div></section>
+<div class="tools"><button id="favoriteFilter" class="theme-chip vm-fav-filter" type="button" aria-pressed="false">☆ Mes favoris <span id="favoriteCount">0</span></button><span class="project-count" id="projectCount" role="status" aria-live="polite"></span><button class="reset-filters" id="resetFilters" type="button" hidden>Tout réinitialiser</button><button id="toggleGroups" class="toggle-groups" type="button" aria-expanded="false">Tout déplier</button><div class="views"><button id="vBig" type="button" aria-label="Afficher la liste" aria-pressed="true">☰</button><button id="vGrid" type="button" aria-label="Afficher la mosaïque" aria-pressed="false">▦</button></div></div></section>
 
 <div id="apps">
 <details class="grp" id="g-rapporte" data-theme="pro" open>
@@ -506,8 +516,8 @@ body.portal-simple{background:#e8e5dd!important;color:#151c27;--muted:#495462}
 <nav class="vu-social-links" aria-label="Réseaux et soutien"><a class="nav-hb" href="https://www.instagram.com/vmunivers.fr" target="_blank" rel="noopener" aria-label="Instagram VM Univers" style="background:linear-gradient(135deg,#833ab4,#c13584,#e1306c);color:#fff;border-radius:999px;padding:4px 10px;font-weight:800">📷 Instagram</a><a class="nav-hb" href="https://www.facebook.com/1349998758205153" target="_blank" rel="noopener" style="background:#1877f2;color:#fff;border-radius:999px;padding:4px 10px;font-weight:800">👍 Facebook</a><a class="nav-hb nav-don" href="https://velocemercato.fr/soutenir.html" style="background:#ffd1df;color:#0b1533;border-radius:999px;padding:4px 10px;font-weight:800">💛 Don</a></nav>
 <footer class="portal-footer"><div class="portal-social"><p class="portal-social-label">Retrouvez VM Univers sur les réseaux</p><div class="vm-channels" role="group" aria-label="Réseaux de VM Univers"><a class="vm-channel vm-channel--facebook" href="https://www.facebook.com/1384363904759072" target="_blank" rel="noopener">FB Véloce Mercato</a><a class="vm-channel vm-channel--facebook" href="https://www.facebook.com/112294796981981" target="_blank" rel="noopener">FB VM Actus et Pronos</a><a class="vm-channel vm-channel--facebook" href="https://www.facebook.com/1349998758205153" target="_blank" rel="noopener">Facebook</a><a class="vm-channel vm-channel--instagram" href="https://www.instagram.com/vmunivers.fr" target="_blank" rel="noopener">Instagram</a><a class="vm-channel vm-channel--tiktok" href="https://www.tiktok.com/@vmunivers.fr" target="_blank" rel="noopener">TikTok</a><a class="vm-channel vm-channel--snapchat" href="https://www.snapchat.com/add/vmunivers.fr" target="_blank" rel="noopener">Snapchat</a></div></div><a class="portal-footer-project" href="/decouvrir.html">Découvrir le projet VM en vidéo →</a><button type="button" class="vmfab" id="vmFab" aria-haspopup="dialog">📤 Partager</button></footer><p class="note">L'univers VM regroupe nos projets · activité d'entrepreneur individuel – SIRET 528 102 916 00012. <a href="https://velocemercato.fr/mentions-legales.html" style="color:inherit">Mentions légales</a> · <a href="https://velocemercato.fr/politique-de-confidentialite.html" style="color:inherit">Confidentialité</a></p>
 <p class="visual-credit">Cuisine, auto, produits locaux, randonnée et logement : illustrations générées par IA.</p></main>
-<script src="/assets/portal.js?v=20261220-ux2" defer></script>
-<script src="/assets/app-actions.js?v=20261220-ux2" defer></script>
+<script src="/assets/portal.js?v=20261221-tools" defer></script>
+<script src="/assets/app-actions.js?v=20261221-tools" defer></script>
 <div class="vmsh" id="vmSh" hidden role="dialog" aria-modal="true" aria-labelledby="vmShT"><div class="vmsh-box">
 <h3 id="vmShT">📤 Partager cette page</h3><p class="vmsh-t" id="vmShU"></p>
 <div class="vmsh-g">

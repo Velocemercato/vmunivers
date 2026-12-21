@@ -19,6 +19,25 @@
     u.searchParams.set('installer', '1');
     return u.href;
   };
+  let favorites = new Set();
+  try { const stored = JSON.parse(localStorage.getItem('vm-directory-favorites') || '[]'); if (Array.isArray(stored)) favorites = new Set(stored.filter(v => typeof v === 'string')); } catch (_) {}
+  const favoriteButtons = new Map();
+  function syncFavorite() {
+    favoriteButtons.forEach((value, button) => {
+      const active = favorites.has(value.url);
+      button.textContent = active ? '★' : '☆';
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', (active ? 'Retirer des favoris : ' : 'Ajouter aux favoris : ') + value.name);
+      button.title = active ? 'Retirer des favoris' : 'Ajouter aux favoris';
+    });
+    dispatchEvent(new CustomEvent('vm-directory-favorites', {detail:[...favorites]}));
+  }
+  addEventListener('storage', event => {
+    if (event.key === 'vm-directory-favorites') {
+      try { const stored = JSON.parse(event.newValue || '[]'); favorites = new Set(Array.isArray(stored) ? stored : []); } catch (_) { favorites = new Set(); }
+      syncFavorite();
+    }
+  });
   document.querySelectorAll('#apps .ap').forEach(card => {
     const href = card.getAttribute('href');
     const name = (card.querySelector('.ab b') || card).textContent.trim();
@@ -37,7 +56,16 @@
       if (window.vmShareOpen) window.vmShareOpen(url, title, name);
       else if (navigator.share) navigator.share({title, url}).catch(() => {});
     });
-    bar.append(share);
+    const fav = document.createElement('button');
+    fav.type = 'button'; fav.className = 'apx-fav';
+    const key = abs(href);
+    favoriteButtons.set(fav, {url:key,name});
+    fav.addEventListener('click', () => {
+      if (favorites.has(key)) favorites.delete(key); else favorites.add(key);
+      try { localStorage.setItem('vm-directory-favorites', JSON.stringify([...favorites])); } catch (_) {}
+      syncFavorite();
+    });
+    bar.append(fav, share);
     const target = href in INSTALL ? INSTALL[href] : href;
     if (target) {
       const inst = document.createElement('a');
@@ -49,4 +77,5 @@
     }
     wrap.append(bar);
   });
+  syncFavorite();
 })();

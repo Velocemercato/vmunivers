@@ -30,6 +30,17 @@
     return knownThemes.has(value) ? value : '';
   };
   const themeOfItem = item => item.closest('.grp').dataset.theme;
+  const favFilter = document.getElementById('favoriteFilter');
+  const favCount = document.getElementById('favoriteCount');
+  const favoriteKey = item => new URL(item.getAttribute('href'), location.href).href;
+  let favoritesOnly = false;
+  function readFavorites() {
+    try { const values = JSON.parse(localStorage.getItem('vm-directory-favorites') || '[]'); return new Set(Array.isArray(values) ? values.filter(v => typeof v === 'string') : []); } catch (_) { return new Set(); }
+  }
+  let favorites = readFavorites();
+  if (favFilter) favFilter.addEventListener('click', () => { favoritesOnly = !favoritesOnly; filter(); });
+  addEventListener('vm-directory-favorites', event => { favorites = new Set(event.detail || []); filter(); });
+  addEventListener('storage', event => { if (event.key === 'vm-directory-favorites') { favorites = readFavorites(); filter(); } });
   const params = new URLSearchParams(location.search);
   let theme = themeOf(params.get('theme'));
   search.value = params.get('q') || '';
@@ -49,11 +60,13 @@
   }
   function filter(updateURL = false) {
     const words = queryWords(search.value);
-    const active = !!(words.length || theme);
+    const active = !!(words.length || theme || favoritesOnly);
+    if (favCount) favCount.textContent = String(items.filter(item => favorites.has(favoriteKey(item))).length);
+    if (favFilter) favFilter.setAttribute('aria-pressed', String(favoritesOnly));
     items.forEach(item => {
       const text = normalize(`${item.dataset.k || ''} ${item.textContent}`);
       const sameTheme = !theme || themeOfItem(item) === theme;
-      item.hidden = !sameTheme || !words.every(word => matchesWord(word, text));
+      item.hidden = (favoritesOnly && !favorites.has(favoriteKey(item))) || !sameTheme || !words.every(word => matchesWord(word, text));
     });
     groups.forEach(group => {
       const visible = group.querySelectorAll('.ap:not([hidden])').length;
@@ -69,7 +82,9 @@
     root.classList.toggle('is-filtered', active);
     const visible = items.filter(item => !item.hidden).length;
     count.textContent = `${visible} projet${visible > 1 ? 's' : ''}${active ? ' trouvé' + (visible > 1 ? 's' : '') : ' à découvrir'}`;
-    document.getElementById('none').hidden = visible > 0;
+    const empty = document.getElementById('none');
+    empty.hidden = visible > 0;
+    empty.textContent = favoritesOnly && !favorites.size ? 'Ajoute tes outils favoris avec l’étoile ☆ sur leur carte.' : 'Aucun résultat. Essaie un autre mot ou réinitialise les filtres.';
     reset.hidden = !active;
     syncToggle();
     if (updateURL) {
@@ -84,9 +99,9 @@
   }
   search.addEventListener('input', () => filter(true));
   search.addEventListener('keydown', event => { if (event.key === 'Escape' && search.value) { event.preventDefault(); search.value = ''; filter(true); } else if (event.key === 'Enter') { event.preventDefault(); search.blur(); showResults(); } });
-  reset.addEventListener('click', () => { search.value = ''; theme = ''; filter(true); search.focus(); });
+  reset.addEventListener('click', () => { search.value = ''; theme = ''; favoritesOnly=false; filter(true); search.focus(); });
   groups.forEach(group => group.addEventListener('toggle', () => {
-    if (!search.value.trim() && !theme) initialOpen.set(group, group.open);
+    if (!search.value.trim() && !theme && !favoritesOnly) initialOpen.set(group, group.open);
     syncToggle();
   }));
   toggle.addEventListener('click', () => {
@@ -102,8 +117,8 @@
   document.querySelectorAll('.portal-links a[href^="#"], .hub-actions a[href="#projets"]').forEach(link => link.addEventListener('click', () => {
     const href = link.getAttribute('href').slice(1);
     const group = groupFor(href);
-    if (group) { search.value = ''; theme = group.dataset.theme; filter(true); group.open = true; }
-    else if (href === 'projets') { search.value = ''; theme = ''; filter(true); }
+    if (group) { search.value = ''; favoritesOnly=false; theme = group.dataset.theme; filter(true); group.open = true; }
+    else if (href === 'projets') { search.value = ''; theme = ''; favoritesOnly=false; filter(true); }
   }));
   const buttons = [document.getElementById('vBig'), document.getElementById('vGrid')];
   function view(mode) {
