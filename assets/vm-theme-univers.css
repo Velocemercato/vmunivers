@@ -5,7 +5,7 @@ body{background:radial-gradient(1200px 520px at 50% -160px,#3b0710 0,transparent
 .portal-nav{border-bottom:2px solid var(--vt-red)!important;box-shadow:0 6px 24px #e3122b33;background:#050408f2}
 .portal-links a{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .hub{position:relative;isolation:isolate;margin:14px auto 8px;max-width:1160px;border:2px solid var(--vt-red2);border-radius:14px;overflow:hidden;box-shadow:var(--vt-glow),inset 0 0 40px #000;
- background:linear-gradient(180deg,#07060a99 0,#07060acc 55%,#07060af2 100%),url('/img/vm-art/vm-banniere-tetes.webp') center 30%/cover no-repeat,#08070a!important;text-shadow:2px 2px 0 #000,0 0 14px #000}
+ background:linear-gradient(180deg,#07060a99 0,#07060acc 55%,#07060af2 100%),url('/img/vm-art/vm-banniere-tetes.webp') center 30%/cover no-repeat,#08070a!important;text-shadow:none}
 .hub h1,.hub .eyebrow{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;text-transform:uppercase}
 .hub h1{font-weight:900;letter-spacing:.01em}
 .hub .eyebrow{color:var(--gold)}
@@ -23,3 +23,5 @@ a.ap:hover,a.ap:focus-visible{border-color:var(--vt-red2)!important;box-shadow:v
 .srch{border-color:var(--vt-red2)!important;box-shadow:var(--vt-glow)}
 @media(max-width:640px){.hub{background:linear-gradient(180deg,#07060a99 0,#07060acc 50%,#07060af2 100%),url('/img/vm-art/vm-banniere-tetes-768.webp') center 30%/cover no-repeat,#08070a!important;margin:10px 10px 8px}}
 @media(prefers-reduced-motion:reduce){.ap{transition:none}}
+
+html body :is(h1,h2,h3,h4,h5,h6),html body :is(h1,h2,h3,h4,h5,h6) * {text-shadow:none!important;-webkit-text-stroke:0!important;}

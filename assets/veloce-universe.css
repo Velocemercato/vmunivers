@@ -25,3 +25,8 @@
 .vu-note{font-size:13px;color:#b9bfd0}
 @media (max-width:900px){.vu-piliers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.vu-piliers{grid-template-columns:1fr}}
+
+/* VM World : titres lisibles sur tous les supports, sans dédoublement. */
+html body :is(h1,h2,h3,h4,h5,h6),html body :is(h1,h2,h3,h4,h5,h6) * {text-shadow:none!important;-webkit-text-stroke:0!important;overflow-wrap:break-word;}
+html body :is(.portal-intro,.hub,.grp>summary) {text-shadow:none!important;}
+html body .portal-intro h1,html body .hub h1 {line-height:1.12!important;}
