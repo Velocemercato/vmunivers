@@ -16,11 +16,43 @@
     const useful = original.filter(word => !COMMON.has(word));
     return useful.length ? useful : original;
   }
-  function matchesWord(word, text) {
-    if (text.includes(word)) return true;
-    // Variantes singulier/pluriel : « outils », « annonces », « sites ».
-    return word.length > 3 && word.endsWith('s') && text.includes(word.slice(0, -1));
+  // Typo-tolerant search, intent vocabulary and ranked matches use the real catalog.
+  const concepts = [
+    ['cv','curriculum','resume'], ['emploi','travail','job','recrutement'], ['prix','comparateur','comparer','tarif'],
+    ['web','site','website','vitrine'], ['restaurant','restauration','menu','carte','qr'],
+    ['voiture','auto','automobile','vehicule'], ['meteo','temps','weather'],
+    ['foot','football','soccer'], ['gaming','jeu','jeux','game'], ['actu','actualite','news'],
+    ['annonce','annonces','occasion'], ['papier','papiers','demarche','administratif'],
+    ['video','videos','jt','tele','tv'], ['belfort','local','proximite']
+  ];
+  function distance(a,b) {if(a.length===b.length){const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);if(diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]])return 1;}
+    let prev=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=next;}
+    return prev[b.length];
   }
+  function wordScore(word,text) {
+    const tokens=text.split(' '), variants=concepts.find(group=>group.includes(word))||[word];
+    for(const v of variants) if(tokens.includes(v)||tokens.includes(v+'s')||(v.endsWith('s')&&tokens.includes(v.slice(0,-1)))) return v===word?5:3;
+    if(word.length>=3&&tokens.some(t=>t.startsWith(word))) return 2;
+    if(word.length>=4&&tokens.some(t=>Math.abs(t.length-word.length)<=1&&distance(t,word)<=1)) return 1;
+    return 0;
+  }
+  const scores = new Map(), originalOrder = new Map(items.map((item,index)=>[item,index]));
+  function rank(words,item) {
+    const title=normalize(item.querySelector('.ab b')?.textContent), text=normalize(item.dataset.k+' '+item.textContent);
+    let sum=0;
+    for(const word of words){const a=wordScore(word,title), b=wordScore(word,text);if(!a&&!b)return -1;sum+=a*3+b;}
+    return sum;
+  }
+  const recentKey='vm-directory-recent-v2';
+  function historyRead(){try{const a=JSON.parse(localStorage.getItem(recentKey)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,5):[]}catch{return []}}
+  let recent=historyRead();
+  const recentPanel=document.createElement('div');recentPanel.className='nx-recent';recentPanel.setAttribute('aria-label','Recherches récentes');search.closest('label').after(recentPanel);
+  function paintRecent(){recentPanel.replaceChildren();recentPanel.hidden=!recent.length;if(!recent.length)return;const label=document.createElement('span');label.textContent='Récent :';recentPanel.append(label);
+    recent.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{search.value=q;filter(true);search.focus()};recentPanel.append(b)});
+    const clear=document.createElement('button');clear.type='button';clear.className='nx-clear';clear.textContent='Effacer';clear.onclick=()=>{recent=[];try{localStorage.removeItem(recentKey)}catch{}paintRecent();search.focus()};recentPanel.append(clear);}
+  function remember(){const q=search.value.trim().slice(0,100);if(!q)return;recent=[q,...recent.filter(x=>x!==q)].slice(0,5);try{localStorage.setItem(recentKey,JSON.stringify(recent))}catch{}paintRecent()}
+  paintRecent();
   const knownThemes = new Set(groups.map(group => group.dataset.theme));
   // Anciens thèmes et anciennes ancres (liens déjà partagés) : ils mènent au nouveau groupe.
   const THEME_ALIASES = {auto: 'local', achats: 'local'};
@@ -64,9 +96,15 @@
     if (favCount) favCount.textContent = String(items.filter(item => favorites.has(favoriteKey(item))).length);
     if (favFilter) favFilter.setAttribute('aria-pressed', String(favoritesOnly));
     items.forEach(item => {
-      const text = normalize(`${item.dataset.k || ''} ${item.textContent}`);
+      const score=rank(words,item);scores.set(item,score);
       const sameTheme = !theme || themeOfItem(item) === theme;
-      item.hidden = (favoritesOnly && !favorites.has(favoriteKey(item))) || !sameTheme || !words.every(word => matchesWord(word, text));
+      item.hidden = (favoritesOnly && !favorites.has(favoriteKey(item))) || !sameTheme || score < 0;
+    });
+    groups.forEach(group=>{
+      const grid=group.querySelector('.gapps');if(!grid)return;
+      // Cards contain action controls created by app-actions.js; moving rather than rebuilding preserves them.
+      const cards=[...grid.querySelectorAll('.ap')].sort((a,b)=>words.length?(scores.get(b)-scores.get(a)||originalOrder.get(a)-originalOrder.get(b)):originalOrder.get(a)-originalOrder.get(b));
+      const before=[...grid.querySelectorAll('.ap')];if(cards.some((card,i)=>card!==before[i]))for(const card of cards){const wrapper=card.parentElement===grid?card:card.parentElement; if(wrapper.parentElement===grid)grid.append(wrapper);}
     });
     groups.forEach(group => {
       const visible = group.querySelectorAll('.ap:not([hidden])').length;
@@ -98,7 +136,7 @@
     document.getElementById('projets').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   }
   search.addEventListener('input', () => filter(true));
-  search.addEventListener('keydown', event => { if (event.key === 'Escape' && search.value) { event.preventDefault(); search.value = ''; filter(true); } else if (event.key === 'Enter') { event.preventDefault(); search.blur(); showResults(); } });
+  search.addEventListener('keydown', event => { if (event.key === 'Escape' && search.value) { event.preventDefault(); search.value = ''; filter(true); } else if (event.key === 'Enter') { event.preventDefault(); remember(); search.blur(); showResults(); } });
   reset.addEventListener('click', () => { search.value = ''; theme = ''; favoritesOnly=false; filter(true); search.focus(); });
   groups.forEach(group => group.addEventListener('toggle', () => {
     if (!search.value.trim() && !theme && !favoritesOnly) initialOpen.set(group, group.open);

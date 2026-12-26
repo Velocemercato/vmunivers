@@ -1,0 +1,28 @@
+/* VM Next — project discovery & professional conversion, original VM identity. */
+body.portal-simple.vm-next{background:#f3eee4!important;color:#182234}
+.vm-next.portal-simple .portal-nav{background:#142036!important;border-bottom:4px solid #ffcc55!important}
+.vm-next.portal-simple .portal-intro{background:#142036!important;color:#fff!important;border:3px solid #142036!important;box-shadow:7px 7px 0 #142036!important;border-radius:5px!important;padding:clamp(20px,4vw,50px)}
+.vm-next.portal-simple .portal-intro:before{background:radial-gradient(circle,#ffcf5144 1px,transparent 1.5px) 0 0/10px 10px;mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.vm-next.portal-simple .portal-intro h1{font:950 clamp(2.3rem,5vw,4.9rem)/.99 system-ui,sans-serif!important;letter-spacing:-.07em;color:#fff!important;max-width:16ch}
+.vm-next.portal-simple .portal-intro h1 span{color:#ffcf51!important}
+.vm-next.portal-simple .hub-copy p:not(.eyebrow){color:#e4e9f4!important;font-size:1.08rem;line-height:1.55}
+.vm-next.portal-simple .hub-signature{border:2px solid #ffcf51!important;box-shadow:5px 5px 0 #ffcf51!important;border-radius:5px!important;transform:rotate(1deg);background:#fffaf0!important;color:#142036!important}
+.vm-next.portal-simple .hub-signature img{display:block;width:100%;height:auto;object-fit:contain}
+.vm-next.portal-simple .hub-actions .btn{background:#ffcf51!important;color:#142036!important;border:2px solid #142036!important;border-radius:3px!important;box-shadow:3px 3px 0 #fff!important}
+.vm-next.portal-simple .hub-actions .hub-secondary{color:#fff!important;text-decoration:underline;text-underline-offset:4px}
+.vm-next.portal-simple .vu-piliers{gap:14px}
+.vm-next.portal-simple .vu-pilier{border:2px solid #142036!important;box-shadow:4px 4px 0 #142036!important;border-radius:4px!important}
+.vm-next.portal-simple #vm-discovery-2026{background:#142036!important;border:2px solid #142036!important;border-radius:4px!important;box-shadow:4px 4px 0 #142036!important}
+.vm-next.portal-simple #vm-discovery-2026 h2{color:#ffcf51!important}
+.vm-next.portal-simple .directory-tools{background:#fffaf0!important;border:2px solid #142036!important;box-shadow:4px 4px 0 #142036!important;border-radius:4px!important;padding:clamp(15px,2.7vw,30px)!important}
+.vm-next.portal-simple .directory-heading h2{font:950 clamp(1.7rem,3.8vw,3rem)/1.08 system-ui,sans-serif!important;letter-spacing:-.045em;color:#142036!important}
+.vm-next.portal-simple .srch{background:#fff!important;border:2px solid #142036!important;border-radius:4px!important;color:#142036!important}
+.vm-next.portal-simple .srch input{color:#142036!important;font-size:16px!important}
+.vm-next.portal-simple .grp{border:2px solid #142036!important;box-shadow:3px 3px 0 #142036!important;border-radius:4px!important}
+.vm-next.portal-simple .ap{border-radius:5px!important}
+.vm-next.portal-simple .nx-project{margin:20px 0;padding:clamp(16px,3vw,28px);background:#142036;color:#fff;border:2px solid #142036;box-shadow:4px 4px 0 #142036;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.nx-project h2{margin:0 0 6px;color:#fff;font:900 clamp(1.3rem,3vw,1.9rem)/1.1 system-ui,sans-serif}.nx-project p{margin:0;color:#e4e9f4;line-height:1.5}.nx-project a{background:#ffcf51;color:#142036;border:2px solid #142036;border-radius:4px;box-shadow:3px 3px 0 #fff;padding:13px;font-weight:850;text-decoration:none;text-align:center}
+.vm-next .nx-recent{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}.nx-recent button{background:#fffaf0;color:#142036;border:1px solid #142036;border-radius:4px;padding:8px 12px;font:700 14px system-ui,sans-serif;cursor:pointer}.nx-recent .nx-clear{background:#142036;color:#fff}
+.vm-next :focus-visible{outline:3px solid #bd2639!important;outline-offset:3px}
+@media(max-width:700px){.vm-next.portal-simple .portal-intro{box-shadow:4px 4px 0 #142036!important}.vm-next.portal-simple .portal-intro h1{font-size:clamp(2rem,10vw,3.1rem)!important}.vm-next.portal-simple .nx-project{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.vm-next *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
